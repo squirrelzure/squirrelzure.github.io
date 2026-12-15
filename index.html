@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal Intro</title>
+<title>임푸름 · SQUIRRELZURE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html,body{height:100%;height:100dvh}
+  :root{--frame-width:min(100vw, calc(100vh * 16 / 9));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  @supports(height:100dvh){:root{--frame-width:min(100vw, calc(100dvh * 16 / 9))}}
   body{
     background:#000; display:grid; place-items:center;
     overflow:hidden; font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   }
-  .stage{position:relative; width:min(100vw, calc(100vh * 16 / 9)); aspect-ratio:16/9; overflow:hidden; container-type:size;
+  .stage{position:relative; width:var(--frame-width); aspect-ratio:16/9; overflow:hidden; container-type:size;
     background:radial-gradient(ellipse at 50% 55%, #1d0f45 0%, #120a2e 40%, #05040f 100%)}
   .ready{cursor:pointer}
   #stars{position:absolute;inset:0;width:100%;height:100%;display:block; transition:filter 1.2s ease, opacity 1.2s ease}
@@ -67,7 +69,9 @@
 
   .hint{position:absolute; left:0; right:0; bottom:13.5%; text-align:center; z-index:8; pointer-events:none;
     color:rgba(220,255,200,.6); font-size:13px; letter-spacing:.08em; opacity:0; transition:opacity .6s}
-  .ready .hint{opacity:1; animation:hintPulse 1.8s ease-in-out infinite}
+  .ready .hint{left:50%;right:auto;translate:-50% 0;bottom:13%;white-space:nowrap;
+    font-size:clamp(11px,1.16cqw,20px);padding:.4em 1em;border-radius:2em;
+    background:#100d27df;border:1px solid #eeffa563;color:#fbfff4;opacity:1}
   @keyframes hintPulse{0%,100%{opacity:.35}50%{opacity:.85}}
 
 
@@ -403,29 +407,6 @@
   .open .lk-line polyline{stroke-dashoffset:0}
   .lk-line circle{fill:#eaff4f; opacity:0; transition:opacity .3s .4s} .open .lk-line circle{opacity:1}
 
-  .lk-panel{position:absolute; left:50%; top:47%; width:44%; max-height:82%; overflow:auto; translate:0 -50%; pointer-events:auto;
-    background:linear-gradient(160deg, rgba(22,44,10,.86), rgba(5,14,6,.92)); border:1px solid rgba(234,255,79,.5);
-    box-shadow:0 0 30px rgba(85,242,15,.22), inset 0 0 40px rgba(85,242,15,.07);
-    clip-path:polygon(0 0, calc(100% - 1.6cqw) 0, 100% 1.6cqw, 100% 100%, 1.6cqw 100%, 0 calc(100% - 1.6cqw));
-    padding:2.2cqh 2.2cqw 2cqh; font-size:1.14cqw; line-height:1.55; color:#d6f5a2; scrollbar-width:none;
-    display:none; transform-origin:0 50%}
-  .open .lk-panel{display:block}
-  .lk-panel::before{content:''; position:absolute; inset:0; pointer-events:none;
-    background:repeating-linear-gradient(0deg, rgba(234,255,79,.04) 0 1px, transparent 1px 3px)}
-  .lk-head{display:flex; justify-content:space-between; font-size:.85em; letter-spacing:.12em; color:#0d1a05; background:#eaff4f;
-    margin:-2.6cqh -2.4cqw 1.6cqh; padding:.45em 2.4cqw; font-weight:700}
-  .lk-panel h2, .lk-panel h3{font-family:"Jua","Noto Sans KR",sans-serif; font-weight:400; color:#eaff4f; letter-spacing:.04em;
-    text-shadow:0 0 10px rgba(234,255,79,.45); display:flex; align-items:baseline; gap:.7em}
-  .lk-panel h2{font-size:2em; line-height:1.15}
-  .lk-panel h3{font-size:1.35em; margin-top:1.4cqh; padding-top:1.2cqh; border-top:1px dashed rgba(234,255,79,.35)}
-  .lk-panel small{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.42em; letter-spacing:.3em; color:rgba(234,255,79,.6)}
-  .lk-panel h3 small{font-size:.6em}
-  .lk-panel dl{display:grid; grid-template-columns:7.2em 1fr; gap:.15em .6em; margin-top:.8cqh}
-  .lk-panel dt{color:rgba(234,255,79,.65); letter-spacing:.08em}
-  .lk-panel dt::before{content:'› '; opacity:.6}
-  .lk-panel dd{color:#f2ffd8; min-height:1.55em}
-  .lk-panel dd.ph{color:rgba(214,245,162,.45); font-style:italic}
-  .lk-panel dd.typing::after{content:'▌'; animation:blink .4s steps(1) infinite; color:#eaff4f}
   .lk-vital{display:flex; align-items:center; gap:.8em; margin-top:1cqh; color:rgba(234,255,79,.65)}
   .lk-vital svg{flex:1; height:2.2em; overflow:visible}
   .lk-vital polyline{fill:none; stroke:#55f20f; stroke-width:1.6; filter:drop-shadow(0 0 3px #55f20f); stroke-dasharray:60 240; animation:ecg 1.6s linear infinite}
@@ -438,16 +419,17 @@
   .lk-stats .bar b{position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg, #2fb800, #eaff4f);
     box-shadow:0 0 10px #eaff4f; transition:width 1.1s cubic-bezier(.2,.8,.3,1)}
   .lk-stats em{font-style:normal; text-align:right; color:#f2ffd8}
-  .lk-close{position:absolute; right:1.6cqw; bottom:1.4cqh; font:inherit; font-size:.85em; letter-spacing:.2em; color:#eaff4f;
-    background:transparent; border:1px solid rgba(234,255,79,.5); padding:.3em .8em; cursor:pointer}
-  .lk-close:hover, .lk-close:focus-visible{background:#eaff4f; color:#0d1a05; outline:none}
-  .lk-foot{height:2.6em}
-
   /* ---------- MAIN: a gallery of little portals ---------- */
   .gallery .menu .planet{opacity:0 !important; visibility:hidden; transition:opacity .5s, visibility 0s .5s}
   .gallery .hits{pointer-events:none}
   .gallery .hud{opacity:0 !important}
+  .gallery .holder{opacity:.42;transition:opacity .7s}
   .works{position:absolute; inset:0; z-index:7; pointer-events:none}
+  .wk-orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:radial-gradient(ellipse 54% 42% at 52% 42%,#6145b52b,transparent)}
+  .gallery:not(.inworld) .wk-orbit.visible{opacity:1;transition-duration:.9s}
+  .wk-orbit .glint{fill:#f7f5ff;filter:drop-shadow(0 0 6px #afa0ff)}
+  .wk-orbit .glint.lime{fill:#eaff75;filter:drop-shadow(0 0 6px #deff6a88)}
   .wp{position:absolute; aspect-ratio:1; translate:-50% -50%; pointer-events:none; opacity:0}
   .wp.live{pointer-events:auto; cursor:pointer}
   .wp-in{position:absolute; inset:0; transition:scale .45s cubic-bezier(.3,1.6,.5,1)}
@@ -478,66 +460,6 @@
     color:#eaff4f; opacity:0; transition:opacity .4s; pointer-events:none}
   .gallery .wk-title{opacity:1}
   .wk-title em{font-style:normal; animation:blink .8s steps(1) infinite}
-
-  /* inside a portal: the work's world, in the same HUD language as the lock-on panel */
-  .wv{position:absolute; inset:0; z-index:10; display:none; align-items:center; justify-content:center; overflow:hidden; background:#030805;
-    font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Noto Sans KR",monospace; color:#eaff4f}
-  .wv.open{display:flex}
-  .wv::before{content:''; position:absolute; inset:-6%; background:var(--bg) center / cover no-repeat; filter:blur(26px) brightness(.42) saturate(1.25); transform:scale(1.08)}
-  .wv::after{content:''; position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(ellipse 75% 70% at 50% 50%, transparent 45%, rgba(0,60,35,.35) 75%, rgba(0,240,140,.18) 100%),
-               repeating-linear-gradient(0deg, rgba(234,255,79,.035) 0 1px, transparent 1px 3px);
-    box-shadow:inset 0 0 8cqh rgba(0,240,140,.28), inset 0 0 2cqh rgba(85,242,15,.35)}
-  .wv > *{position:relative; z-index:1}
-  .wv-frame{position:absolute !important; inset:0; pointer-events:none}
-  .wv-frame i{position:absolute; width:3.2cqw; height:3.2cqw; border:2px solid rgba(234,255,79,.55)}
-  .wv-frame i:nth-child(1){left:2%; top:3%; border-right:0; border-bottom:0}
-  .wv-frame i:nth-child(2){right:2%; top:3%; border-left:0; border-bottom:0}
-  .wv-frame i:nth-child(3){left:2%; bottom:3%; border-right:0; border-top:0}
-  .wv-frame i:nth-child(4){right:2%; bottom:3%; border-left:0; border-top:0}
-  .wv-top{position:absolute !important; left:3%; top:4.5%; font-size:1.05cqw; letter-spacing:.32em}
-  .wv-top em{font-style:normal; animation:blink .8s steps(1) infinite}
-  .wv-card{width:86%; height:72%; display:grid; grid-template-columns:1.55fr 1fr; gap:2.4cqw; margin-top:-2cqh}
-  .wv-view{position:relative; border:1px solid rgba(234,255,79,.32); background:rgba(3,10,5,.55);
-    box-shadow:0 0 30px rgba(85,242,15,.18), inset 0 0 40px rgba(0,240,140,.08)}
-  .wv-view > i{position:absolute; width:2.6cqw; height:2.6cqw; border:2.5px solid #eaff4f; filter:drop-shadow(0 0 4px rgba(234,255,79,.9))}
-  .wv-view > i:nth-of-type(1){left:-1px; top:-1px; border-right:0; border-bottom:0}
-  .wv-view > i:nth-of-type(2){right:-1px; top:-1px; border-left:0; border-bottom:0}
-  .wv-view > i:nth-of-type(3){left:-1px; bottom:-1px; border-right:0; border-top:0}
-  .wv-view > i:nth-of-type(4){right:-1px; bottom:-1px; border-left:0; border-top:0}
-  .wv-img{position:absolute; inset:2.2cqh; background:center / contain no-repeat}
-  .wv-view::after{content:''; position:absolute; left:0; right:0; height:2px; top:0; background:linear-gradient(90deg, transparent, #eaff4f, transparent);
-    box-shadow:0 0 8px #eaff4f; opacity:0; pointer-events:none}
-  .wv.scan .wv-view::after{animation:scanv 1.4s ease-in-out .3s 1}
-  .wv-coord{position:absolute; left:1.2cqw; bottom:-2.6cqh; font-size:.8cqw; letter-spacing:.25em; color:rgba(234,255,79,.6); white-space:nowrap}
-  .wv-info{position:relative; align-self:center; max-height:100%; overflow:auto; scrollbar-width:none;
-    background:linear-gradient(160deg, rgba(22,44,10,.86), rgba(5,14,6,.92)); border:1px solid rgba(234,255,79,.5);
-    box-shadow:0 0 30px rgba(85,242,15,.22), inset 0 0 40px rgba(85,242,15,.07);
-    clip-path:polygon(0 0, calc(100% - 1.6cqw) 0, 100% 1.6cqw, 100% 100%, 1.6cqw 100%, 0 calc(100% - 1.6cqw));
-    padding:2.6cqh 2.2cqw 2.2cqh; font-size:1.2cqw; line-height:1.6; color:#d6f5a2}
-  .wv-info::before{content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(234,255,79,.04) 0 1px, transparent 1px 3px)}
-  .wv-head{display:flex; justify-content:space-between; font-size:.82em; letter-spacing:.12em; color:#0d1a05; background:#eaff4f;
-    margin:-2.6cqh -2.2cqw 1.6cqh; padding:.45em 2.2cqw; font-weight:700}
-  .wv-info h2{font-family:"Jua","Noto Sans KR",sans-serif; font-weight:400; font-size:2em; line-height:1.2; color:#eaff4f;
-    text-shadow:0 0 10px rgba(234,255,79,.45); margin-bottom:.5em}
-  .wv-info dl{display:grid; grid-template-columns:6.4em 1fr; gap:.15em .6em}
-  .wv-info dt{color:rgba(234,255,79,.65); letter-spacing:.08em}
-  .wv-info dt::before{content:'› '; opacity:.6}
-  .wv-info dd{color:#f2ffd8; min-height:1.6em}
-  .wv-info .sec{margin-top:1.3cqh; padding-top:1.1cqh; border-top:1px dashed rgba(234,255,79,.35); color:rgba(234,255,79,.65); letter-spacing:.08em}
-  .wv-info p{color:#f2ffd8; margin-top:.4em; white-space:pre-line; min-height:3.2em}
-  .wv-info .ph{color:rgba(214,245,162,.45); font-style:italic}
-  .wv-info .typing::after{content:'▌'; animation:blink .4s steps(1) infinite; color:#eaff4f}
-  .wv-foot{height:2.8em}
-  .wv-close{position:absolute; right:1.6cqw; bottom:1.6cqh; font:inherit; font-size:.85em; letter-spacing:.2em; color:#eaff4f; z-index:2;
-    background:transparent; border:1px solid rgba(234,255,79,.5); padding:.3em .8em; cursor:pointer}
-  .wv-close:hover, .wv-close:focus-visible{background:#eaff4f; color:#0d1a05; outline:none}
-  .wv-navbar{position:absolute !important; left:50%; bottom:5.5%; translate:-50% 0; display:flex; align-items:center; gap:1.6cqw;
-    font-size:1cqw; letter-spacing:.28em}
-  .wv-nav{font:inherit; letter-spacing:inherit; color:#eaff4f; background:rgba(5,14,6,.6); border:1px solid rgba(234,255,79,.5);
-    padding:.55em 1em; cursor:pointer}
-  .wv-nav:hover, .wv-nav:focus-visible{background:#eaff4f; color:#0d1a05; outline:none}
-  .wv-idx{color:rgba(234,255,79,.75); min-width:5.5em; text-align:center}
 
   /* ---------- CONTACT: open a comms channel ---------- */
   .comms .menu .pc3, .comms .menu .planet{opacity:0 !important; visibility:hidden; transition:transform 1s cubic-bezier(.2,1.25,.32,1), opacity .5s, visibility 0s .5s}
@@ -692,6 +614,197 @@
     .play .char-bob{animation:none}
   }
 </style>
+<link rel="stylesheet" href="cinema.css">
+<style>
+/* PROFILE */
+.stage{overflow:clip}
+.lk-panel,.lk-switch{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.lk-panel{position:absolute;display:none;left:39%;width:55%;height:81%;top:48%;translate:0 -50%;pointer-events:auto;
+  transform-origin:0 50%;background:linear-gradient(140deg,#24213fed,#121326f7 68%);color:#fdfdf7;
+  border:1px solid #d9ff8891;border-radius:2.1cqw;box-shadow:0 1.4cqw 6cqw #08071d66;
+  font-size:1.4cqw;padding:2.25cqw 3cqw;line-height:1.45;word-break:keep-all}
+.open .lk-panel{display:flex;flex-direction:column}
+.lk-panel [hidden]{display:none!important}
+.lk-head{display:flex;align-items:center;justify-content:space-between;color:#eaff72;flex:none}
+.lk-head span{display:flex;align-items:center;gap:.9em;letter-spacing:.16em;font:700 1.22cqw Consolas,monospace;letter-spacing:.15em}
+.lk-head span:before{content:"";height:.7em;width:.7em;border-radius:50%;background:#ddff6b;box-shadow:0 0 .82em #c8ff7299}
+.lk-close,.lk-switch,.lk-work{cursor:pointer;display:flex;align-items:center;color:inherit;background:none;font:inherit;border:none}
+.lk-close{justify-content:center;width:3.5cqw;height:3.5cqw;border-radius:50%;background:#ffffff12;color:#f4f3ff;margin:-.45cqw -.8cqw -.45cqw 0}
+.lk-close svg,.lk-work svg{width:1.85cqw;height:1.85cqw}
+.lk-switch{position:absolute;left:20.5%;top:79%;translate:-50% -50%;display:none;gap:.55em;border:1px solid #edff9088;
+  background:#101126b8;font-size:1.35cqw;color:#efffa3;border-radius:2em;padding:.48em 1.18em;pointer-events:auto;white-space:nowrap}
+.lk-switch:after{content:'+';font:700 1.2em/1 Consolas,monospace}
+.lk-switch[aria-pressed=true]:after{content:'↩'}
+.open:not(.releasing) .lk-switch{display:flex}
+.lk-close:hover,.lk-switch:hover{background:#eaff72;color:#161429}
+.lockui button:focus-visible{outline:2px solid #eaff72;outline-offset:.22em}
+.lk-bio,.lk-friend{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;min-height:0}
+.lk-bio{gap:2.2cqh;padding-top:2.1cqh;justify-content:flex-start;min-width:0}
+.lk-identity{display:flex;align-items:baseline;gap:1.25cqw}
+.lk-panel h2{font:400 5.45cqw/1.06 'Jua','Malgun Gothic',sans-serif;color:#fcffed;letter-spacing:-.04em}
+.lk-identity small{color:#cebfeb;letter-spacing:.145em;font:bold 1.33cqw Consolas,monospace}
+.lk-specialty{font-size:1.7cqw;font-weight:700;color:#e8ff78;letter-spacing:-.03em;margin-top:.55cqh}
+.lk-tabs{display:flex;flex:none;gap:2.9cqw;box-shadow:inset 0 -1px #e0dcff33}
+.lk-tabs button{background:none;color:#bebad4;border:0;cursor:pointer;font:inherit;font-size:1.56cqw;
+  padding:.45cqh .25cqw 1.45cqh;letter-spacing:-.025em;font-weight:650}
+.lk-tabs button[aria-selected=true]{color:#eaff72;box-shadow:inset 0 -.2cqw #eaff72}
+.lk-tabs button:hover,.lk-channel:hover{color:#f6ffe1}
+.lk-page{flex:1;min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;
+  display:flex;flex-direction:column;justify-content:space-evenly;gap:1.05cqh;animation:reveal-bio .24s ease-out}
+.lk-page>*{flex-shrink:0}
+.lk-quote{font-size:1.75cqw;line-height:1.5;letter-spacing:-.026em;font-weight:500}
+.lk-facts{font-size:1.6cqw;line-height:1.5;letter-spacing:-.028em;display:grid;grid-template-columns:8.7cqw minmax(0,1fr);row-gap:1.47cqh}
+.lk-quote[hidden]+.lk-facts{flex:auto;align-items:center;grid-auto-rows:1fr;row-gap:0;padding-block:1cqh}
+.lk-facts dt{color:#b8afd3;font-weight:600}
+.lk-facts dd{color:#f2f1fc}
+.lk-facts small{font-size:.88em;color:#c5bfd9;white-space:nowrap;margin-left:.8em}
+.lk-channel{display:inline-flex;align-items:center;gap:.32em;color:#efffac;text-decoration:none;margin-right:1.38em}
+.lk-channel:after{content:'↗';font:.96em/1 Arial,sans-serif}
+.lk-channel:focus-visible{outline:1px solid #edff83;outline-offset:-1px}
+.lk-event{display:grid;grid-template-columns:8.1cqw 1fr;align-items:baseline;letter-spacing:-.03em}
+.lk-event time{color:#eaff72;font:700 1.44cqw Consolas,monospace}
+.lk-event h3{font-size:1.75cqw;font-weight:700;margin-bottom:.55cqh}
+.lk-event p{color:#d4d2e2;font-size:1.5cqw;line-height:1.56}
+.lk-credits{display:grid;grid-template-columns:minmax(0,1fr);gap:.3cqh}
+.lk-work{position:relative;min-width:0;gap:1.3cqw;width:100%;text-align:left;padding:.67cqh .48em .67cqh 0;border-top:1px solid #e0dcff33;line-height:1.21}
+.lk-work:first-child{border:0}
+.lockui .lk-work:focus-visible{outline-offset:-2px}
+.lk-work img{width:6.9cqw;height:3.97cqw;object-fit:cover;border-radius:.48cqw;flex:none}
+.lk-work[data-work=pitam] img{object-position:50% 33%}
+.lk-work[data-work=soso] img{object-position:50% 2%}
+.wp[data-work=soso] .wp-art{background-position:50% 1.39%}
+.lk-work strong{display:block;font-size:1.73cqw;letter-spacing:-.03em}
+.lk-work small{display:block;color:#d4d2e2;font-size:1.37cqw;letter-spacing:-.03em;margin-top:.29cqh}
+.lk-work svg{flex:none;margin-left:auto;color:#eaff72;transition:transform .25s}
+.lk-work:hover strong{color:#eaff72}
+.lk-work:hover svg{transform:translateX(.25em)}
+.lk-friend dl{display:grid;grid-template-columns:6.6em auto;gap:.35em}
+.lk-friend dt,.lk-friend .lk-stats span,.lk-friend .lk-vital{color:#c1bbd9}
+.lk-friend dd{min-height:1.4em}
+.lk-friend .lk-stats{gap:.55em 1em}
+.lk-friend .lk-stats .bar{border-radius:1em}
+.lk-friend .lk-stats .bar b{background:linear-gradient(90deg,#79e8af,#eaff4f)}
+.lk-friend h2{font-size:3.7cqw}
+.lk-panel .lk-bio,.lk-panel .lk-friend{animation:reveal-bio .34s ease-out}
+@keyframes reveal-bio{from{opacity:.2;translate:0 1cqh}}
+.wv{display:none;position:fixed;top:50%;left:50%;translate:-50% -50%;width:var(--frame-width);aspect-ratio:16/9;z-index:99}
+.wv.open{display:block}
+.wp-label{opacity:1;top:100%;padding-top:calc(4% + 1.5cqh);translate:-50% 0;font-size:1.3cqw;
+  text-shadow:0 0 .2em #090619,0 0 .55em #090619,0 0 .7em #d9ff6c88}
+.wp-label b{letter-spacing:.16em}
+.wp-label:before{content:'';position:absolute;inset:14% -35% -20%;z-index:-1;
+  background:radial-gradient(ellipse,#0c092ad9 12%,#0c092a80 46%,transparent 72%);pointer-events:none}
+.wp[data-work=pitam] .wp-art{background-position:50% 34%}
+.wp.live .wp-label{pointer-events:auto}
+.wp-label span{font-size:1.85em;font-family:'Jua','Arial Black',sans-serif}
+.wk-back{font-size:1.35cqw}
+.wk-title{font-size:1.35cqw}
+/* Comparison controls are only present in the two preview shortcuts. */
+.preview-picker{position:absolute;z-index:10;left:50%;top:90.8%;translate:-50% -50%;display:none;
+  gap:.35cqw;border-radius:5cqw;padding:.44cqw;background:#16122c;border:1px solid #a793d37d;
+  box-shadow:0 .45cqw 2cqw #0501109e;font:650 1.27cqw/1.2 'Pretendard','Malgun Gothic',sans-serif}
+.gallery:not(.inworld) .thumb-picker{display:flex}
+.open:not(.releasing):has(.lk-bio:not([hidden]) #lk-page-0:not([hidden])) .copy-picker{display:flex;top:93.2%}
+.gallery.preview-thumbs .cp-scr,.open:has(.copy-picker):has(.lk-bio:not([hidden]) #lk-page-0:not([hidden])) .cp-scr{visibility:hidden}
+.preview-picker button{background:none;border:none;border-radius:5cqw;font:inherit;color:#d8d3ec;
+  white-space:nowrap;cursor:pointer;display:flex;gap:.57em;align-items:center;padding:.71em 1.17em}
+.thumb-picker svg{width:1.24em;height:1.24em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.preview-picker button:hover{background:#352951;color:white}
+.preview-picker button[aria-pressed=true]{color:#17162a;background:#ebff74}
+.preview-picker button:focus-visible{outline:.16cqw solid white;outline-offset:.1cqw}
+.works .wp-hole{width:58%;height:58%}
+.works[data-thumb] .wp-hole{mask:none;-webkit-mask:none;background:#100c20}
+.works[data-thumb] .wp-hole:after{animation:none;border-radius:inherit;background:none}
+.works[data-thumb] .wp-art{inset:0;translate:none!important}
+.works[data-thumb] .wp-in:before,.works[data-thumb] .wp-in:after{position:absolute;pointer-events:none}
+.works[data-thumb=close] .wp-hole{width:78%;height:78%;border:.14cqw solid #f2ffbd;
+  box-shadow:0 0 0 .28cqw #181734,0 0 1.4cqw #ceff7ead}
+.works[data-thumb=close] .wp-hole:after{box-shadow:inset 0 -.6cqw 1.55cqw #07031366}
+.works[data-thumb=close] .wp-in:after{content:'';left:7.6%;top:6.37%;width:83.6%;height:83.6%;
+  box-sizing:border-box;border:1px solid #f9ffdaa8;border-radius:50%}
+.works[data-thumb=close] .wp-in:before{content:'';z-index:2;left:72%;top:12%;width:11%;height:11%;background:#ffffcf;
+  clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%)}
+.works[data-thumb=wide] .wp[data-work=home]{margin-left:-1.5cqw}
+.works[data-thumb=wide] .wp[data-work=pitam]{margin-left:.6cqw}
+.works[data-thumb=wide] .wp[data-work=intro]{margin-left:1.3cqw}
+.works[data-thumb=wide] .wp-hole{width:88%;height:49.5%;border-radius:.84cqw;
+  box-shadow:0 0 0 .33cqw #0e0b23,0 0 0 .42cqw #d9f9bd9c,0 .45cqw 1.15cqw #050018b3}
+.works[data-thumb=wide] .wp-hole:after{inset:4.2% 2.4%;border-radius:0;
+  --edge:linear-gradient(#f6ffce,#f6ffce);
+  background:var(--edge) left top,var(--edge) left top,var(--edge) right top,var(--edge) right top,
+    var(--edge) left bottom,var(--edge) left bottom,var(--edge) right bottom,var(--edge) right bottom;
+  background-size:5% .15cqw,.15cqw 9%;background-repeat:no-repeat}
+.works[data-thumb=wide] .ring{scale:.8;opacity:.77}
+.works[data-thumb=wide] .wp-label{top:92%}
+.works[data-thumb=photo] .wp-hole{width:70%;height:77%;border-radius:.28cqw;background:#fff8e6;
+  rotate:var(--tilt);box-shadow:.2cqw .7cqw 1.3cqw #08071a88;transition:rotate .3s}
+.works[data-thumb=photo] .wp-art{inset:5% 5.5% 15%}
+.works[data-thumb=photo] .wp-hole:after{content:attr(data-print);inset:auto 6% 3% 6%;
+  font:700 1.02cqw/1 Consolas,monospace;color:#302b44;letter-spacing:.12em;text-align:left;
+  background:repeating-linear-gradient(110deg,#493d61 0 .15cqw,transparent .15cqw .35cqw) right center / 18% 76% no-repeat}
+.works[data-thumb=photo] .wp-in:after{content:'';top:6%;left:34%;width:31%;height:8%;rotate:-7deg;
+  background:repeating-linear-gradient(45deg,#fbffa195 0 .32cqw,#e4ff6195 .32cqw .64cqw),#ddff73ca;
+  clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+.works[data-thumb=photo] .wp:is(:hover,:focus-visible) .wp-hole{rotate:0deg}
+/* The image selector sits outside the 16:9 stage. */
+body.shot-mode{--frame-width:min(100vw,124dvh);background:#090814;display:flex;flex-direction:column;
+  align-items:center;justify-content:safe center;overflow:auto}
+.shot-mode .stage{flex:none}
+.shot-mode .wv.open{width:min(100vw,177.77778dvh);box-shadow:0 0 0 150vmax #000}
+.shot-bar{flex:none;width:var(--frame-width);container-type:inline-size;color:#f5f4ff;
+  font-family:'Pretendard','Malgun Gothic',sans-serif;line-height:1.25}
+.stage:not(.gallery)~.shot-bar{display:none}
+.stage.inworld~.shot-bar{visibility:hidden}
+.shot-bar button{color:inherit;background:transparent;cursor:pointer;border:none;font:inherit;letter-spacing:-.03em}
+.shot-bar button:focus-visible{outline:2px solid #f7ffb9;outline-offset:2px}
+.shot-tools,.shot-works,.shot-shortcuts,.shot-tools button,.shot-choice span{display:flex;align-items:center}
+.shot-tools{justify-content:space-between;gap:1cqw;padding:1.4cqw 1.5cqw 1.1cqw;font-weight:650;font-size:1.73cqw}
+.shot-works{gap:2.6cqw}
+.shot-tools button{padding:.45em 0;gap:.55em;color:#bcb8d5}
+.shot-tools button:hover,.shot-choice:hover span{color:white}
+.shot-works b,.shot-choice b{font:700 .93em/1 Consolas,monospace;color:#d4cfe7;background:#302b48;padding:.24em .38em;border-radius:.3em}
+.shot-works button[aria-pressed=true]{color:#edff78}
+.shot-works button[aria-pressed=true] b,.shot-choice[aria-pressed=true] b{background:#eaff72;color:#151320}
+.shot-shortcuts{gap:2.1cqw;font-size:.9em}
+.shot-shortcuts svg{width:1.15em;height:1.15em}
+.shot-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.1cqw;padding:0 1.5cqw 1.4cqw}
+.shot-choice{min-width:0;border-radius:.8cqw}
+.shot-choice i{display:block;position:relative;overflow:hidden;aspect-ratio:1.3;background:#1a192b;border-radius:.8cqw}
+.shot-choice i:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #fafaff30}
+.shot-choice:hover i:after{box-shadow:inset 0 0 0 2px #fff9}
+.shot-choice[aria-pressed=true] i:after{box-shadow:inset 0 0 0 .32cqw #eaff72}
+.shot-choice em{position:absolute;width:100%;aspect-ratio:1;left:0;top:50%;translate:0 -50%;background:no-repeat center / cover}
+.shot-choice span{justify-content:center;gap:.55em;color:#c5c1d6;font-weight:600;font-size:1.52cqw;margin-top:.72cqw;white-space:nowrap}
+.shot-choice[aria-pressed=true] span{color:#eeff89}
+@media (max-aspect-ratio:1/1){
+  body.shot-mode{--frame-width:min(100vw,89dvh)}
+  .shot-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw 1.9cqw;padding:0 2.4cqw 1.8cqw}
+  .shot-tools{padding:2cqw 2.4cqw 1.4cqw;font-size:2.65cqw}
+  .shot-works{gap:2.1cqw}
+  .shot-choice i{aspect-ratio:1.77;border-radius:1.2cqw}
+  .shot-choice span{font-size:2.4cqw;margin-top:.8cqw}
+  .shot-choice[aria-pressed=true] i:after{box-shadow:inset 0 0 0 .52cqw #eaff72}
+  .shot-shortcuts{gap:1.6cqw}
+  .shot-shortcuts svg{display:none}
+}
+@media (max-aspect-ratio:2/3){
+  .shot-tools{flex-wrap:wrap;padding:2.2cqw 3cqw;font-size:3.35cqw}
+  .shot-works{width:100%;justify-content:space-between}
+  .shot-shortcuts{font-size:.98em;gap:5cqw;margin-left:auto}
+  .shot-shortcuts svg{display:block}
+  .shot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2cqw 2.5cqw;padding:0 3cqw 2cqw}
+  .shot-choice span{font-size:3.25cqw;margin-top:1.3cqw}
+  .shot-choice i{aspect-ratio:1.65}
+}
+.rapid .char-emerge,.rapid .ear,.rapid .eye,.rapid .brow{animation:none;opacity:1;transform:none}
+.rapid .lids{display:none}
+.rapid .par-portal,.rapid .flash,.rapid .glow,.rapid .spark{display:none}
+.rapid .char-bob .star{animation:twinkle 1.25s ease-in-out infinite var(--d);opacity:1}
+
+
+</style>
+<script defer src="hls.light.min.js"></script>
+<script src="cinema.js"></script>
 </head>
 <body>
 <div class="stage" id="stage">
@@ -795,6 +908,11 @@
   const PCX = parseFloat('49.40%') / 100, PCY = parseFloat('48.17%') / 100;
   const CCX = parseFloat('48.64%') / 100, CCY = parseFloat('44.34%') / 100;
   const stage = document.getElementById('stage');
+  const options = new URLSearchParams(location.search);
+  const compareShots = options.has('shots');
+  if(compareShots)document.body.classList.add('shot-mode');
+  const WORKS = RamCinema.films;
+  const artOf = i => RamCinema.frame(WORKS[i]);
   const scene = document.getElementById('scene');
 
   /* ---------- starfield ---------- */
@@ -1607,21 +1725,34 @@
   /* ---------- PROFILE: camera chases the character, locks on, shows lifeform data ---------- */
   // ✏️ Edit the profile text here
   const PROFILE_DATA = {
-    head:['◉ 표적 고정', '식별번호 · SZR-422'], title:'생명체 정보', sub:'',
+    name:'임푸름', alias:'SQUIRRELZURE', program:'인제대학교 웹툰영상학과', graduation:'2027.02 졸업 예정',
+    role:'AI 콘텐츠 제작 · 3D · 시각 디자인',
+    intro:'',
+    about:[['관심 분야','웹툰 원작의 영상화 · 3D 애니메이션'],
+           ['주요 작업','스토리보드 · 캐릭터와 배경 디자인 · 3D 모델링']],
+    tools:[['3D','Maya로 모델링과 리깅 · Meshy로 모델 생성'],
+           ['드로잉','Photoshop · Clip Studio Paint'],
+           ['영상 · 모션','Premiere Pro · After Effects'],
+           ['AI 이미지','Nano Banana · GPT Image · Magnific · Firefly'],
+           ['AI 사운드','Suno로 음악 제작'],
+           ['프롬프트','Codex로 디자인 시안용 프롬프트 작성']],
+    activities:[
+      ['2026.09','인제대학교 웹툰영상학과 졸업전시','두 사람이 만든 3D 애니메이션 〈HOME〉을 상영했어요.',
+        '스토리보드와 디자인, 모델링을 맡고 리깅은 함께했어요.'],
+      ['2025.06','제1회 안전한 대한민국 영상 공모전','2인 팀으로 51초 세로 영상 〈피땀눈물〉을 출품했어요.',
+        '기획과 스토리보드, 사운드와 모션을 맡았어요.']
+    ],
     rows:[['개체명','람주르'],['분류','우주 털뭉치 · 포털족'],['서식지','초록 포털 너머 차원'],['성향','우호적 · 호기심 많음']],
     vital:'생체 신호', vitalVal:'안정',
     stats:[['귀여움',100],['호기심',92],['창의력',88],['에너지',76]],
-    opTitle:'제작자 프로필', opSub:'',
-    op:[['이름','임푸름'],['전공','여기에 전공을 입력하세요', 1],['관심 분야','여기에 관심 분야를 입력하세요', 1],['한마디','여기에 소개 문구를 입력하세요', 1]],
-    close:'✕ 닫기',
     // HUD effects around the target (not part of the info panel)
     search:'SCANNING SECTOR', found:'LIFEFORM DETECTED', miss:'NO SIGNAL',
-    track: LANG === 'en' ? 'TRACKING TARGET' : 'TRACKING TARGET · 추적 중', lockA:'LOCKING', lockB:'TARGET LOCKED',
-    locked: LANG === 'en' ? 'LOCK ACQUIRED' : 'LOCK ACQUIRED · 락온 완료'
+    track: LANG === 'en' ? 'TRACKING TARGET' : 'TRACKING TARGET · 추적 중', lockA:'LOCKING', lockB:'람주르 · SZR-422',
+    locked:'CREATOR ONLINE'
   };
   const D = PROFILE_DATA, esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const lockui = document.createElement('div'); lockui.className = 'lockui';
-  const dl = rows => rows.map(r => `<dt>${esc(r[0])}</dt><dd class="${r[2] ? 'ph' : ''}" data-t="${esc(r[1])}"></dd>`).join('');
+  const dl = rows => rows.map(([key,value]) => `<dt>${esc(key)}</dt><dd>${esc(value)}</dd>`).join('');
   lockui.innerHTML = `
     <div class="lk-dim"></div>
     <div class="lk-radar"></div>
@@ -1635,19 +1766,51 @@
       <i></i><i></i><i></i><i></i><span class="scanl"></span>
       <span class="rl" data-a="${esc(D.lockA)}…" data-b="${esc(D.lockB)}"></span>
     </div>
-    <section class="lk-panel" role="dialog" aria-label="${esc(D.title)}">
-      <div class="lk-head"><span>${esc(D.head[0])}</span><span>${esc(D.head[1])}</span></div>
-      <h2>${esc(D.title)}</h2>
+    <section class="lk-panel" role="dialog" aria-label="임푸름 프로필">
+      <div class="lk-head"><span>CREATOR PROFILE</span>
+        <button class="lk-close" type="button" aria-label="프로필 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="lk-bio">
+        <div>
+          <div class="lk-identity"><h2>${esc(D.name)}</h2><small>${esc(D.alias)}</small></div>
+          <div class="lk-specialty">${esc(D.role)}</div>
+        </div>
+        <div class="lk-tabs" role="tablist" aria-label="프로필 목차">
+          ${['소개','기술 · 도구','활동','작품'].map((title,i)=>`<button type="button" role="tab" id="lk-tab-${i}" aria-controls="lk-page-${i}" aria-selected="${!i}" tabindex="${i?-1:0}">${title}</button>`).join('')}
+        </div>
+        <div class="lk-page" role="tabpanel" id="lk-page-0" aria-labelledby="lk-tab-0">
+          <p class="lk-quote" aria-live="polite" ${D.intro?'':'hidden'}>${esc(D.intro)}</p>
+          <dl class="lk-facts">
+            <dt>학력</dt><dd>${esc(D.program)}<small>${esc(D.graduation)}</small></dd>
+            ${dl(D.about)}
+            <dt>채널</dt><dd><a class="lk-channel" href="https://instagram.com/squirrel.zure" target="_blank" rel="noopener noreferrer">@squirrel.zure</a><a class="lk-channel" href="https://www.behance.net/989ffe0f" target="_blank" rel="noopener noreferrer">Behance</a></dd>
+          </dl>
+        </div>
+        <div class="lk-page" role="tabpanel" id="lk-page-1" aria-labelledby="lk-tab-1" tabindex="0" hidden>
+          <dl class="lk-facts">${dl(D.tools)}</dl>
+        </div>
+        <div class="lk-page" role="tabpanel" id="lk-page-2" aria-labelledby="lk-tab-2" tabindex="0" hidden>
+          ${D.activities.map(([date,title,...lines])=>`<div class="lk-event"><time datetime="${date.replace('.','-')}">${date}</time><div><h3>${esc(title)}</h3><p>${lines.map(esc).join('<br>')}</p></div></div>`).join('')}
+        </div>
+        <div class="lk-page" role="tabpanel" id="lk-page-3" aria-labelledby="lk-tab-3" hidden>
+          <div class="lk-credits">${WORKS.map((wk,i) => `
+          <button type="button" class="lk-work" data-film="${i}" data-work="${wk.id}" aria-label="${esc(wk.name)} 작품 보기">
+            <img src="${artOf(i)}" alt="">
+            <span><strong>${esc(wk.name)}</strong><small>${esc([wk.comic?'웹툰 '+wk.episode:wk.badge,wk.task].filter(Boolean).join(' · '))}</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>`).join('')}</div>
+        </div>
+      </div>
+      <div class="lk-friend" hidden>
+      <h2>람주르</h2>
       <dl>${dl(D.rows)}</dl>
       <div class="lk-vital">${esc(D.vital)}
         <svg viewBox="0 0 200 30" preserveAspectRatio="none"><polyline points="0,15 40,15 48,15 53,4 58,27 63,9 67,15 110,15 118,15 123,4 128,27 133,9 137,15 200,15"/></svg>
         <b>${esc(D.vitalVal)}</b></div>
       <div class="lk-stats">${D.stats.map(s => `<span>${esc(s[0])}</span><div class="bar"><b data-v="${s[1]}"></b></div><em data-v="${s[1]}">0</em>`).join('')}</div>
-      <h3>${esc(D.opTitle)}</h3>
-      <dl>${dl(D.op)}</dl>
-      <div class="lk-foot"></div>
-      <button class="lk-close" type="button">${esc(D.close)}</button>
-    </section>`;
+      </div>
+    </section>
+    <button type="button" class="lk-switch" aria-pressed="false">람주르 정보</button>`;
   stage.appendChild(lockui);
   const cam = document.getElementById('cam');
   const ret = lockui.querySelector('.reticle'), panel = lockui.querySelector('.lk-panel'), line = lockui.querySelector('.lk-line');
@@ -1709,31 +1872,83 @@
       pg.animate([{width:lk.rs*.6+'px', height:lk.rs*.6+'px', opacity:1},{width:lk.rs*2.2+'px', height:lk.rs*2.2+'px', opacity:0}],
                  {duration:700, delay:i*140, easing:'cubic-bezier(.1,.7,.3,1)', fill:'both'}).onfinish = () => pg.remove();
     }
-    lk.timers.push(setTimeout(openPanel, 420));
+    lk.timers.push(setTimeout(openPanel, 210));
 
   }
-  function typeInto(el, text, delay){
-    lk.timers.push(setTimeout(() => {
-      let i = 0; el.classList.add('typing');
-      const iv = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length){ clearInterval(iv); el.classList.remove('typing'); } }, 26);
-      lk.timers.push(iv);
-    }, delay));
+  const bio = panel.querySelector('.lk-bio'), friend = panel.querySelector('.lk-friend');
+  const switchProfile = lockui.querySelector('.lk-switch');
+  const profileTabs = [...bio.querySelectorAll('[role=tab]')];
+  if(options.has('copy')){
+    document.title='임푸름 · 프로필 문구 비교';
+    const lines=[
+      ['A 문구 없음',''],
+      ['B 분야','웹툰을 그리고 3D 애니메이션을 만듭니다.'],
+      ['C 역할','캐릭터와 배경을 디자인하고 3D로 구현합니다.'],
+      ['D 작업 방식','AI로 시안을 만들고 직접 형태와 색을 다듬습니다.']
+    ];
+    const quote=bio.querySelector('.lk-quote');
+    const picker=document.createElement('div');
+    picker.className='preview-picker copy-picker';
+    picker.setAttribute('role','group');
+    picker.setAttribute('aria-label','프로필 문구 비교');
+    lines.forEach(([label,text],i)=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=label;
+      button.setAttribute('aria-pressed',String(i===0));
+      button.addEventListener('click',e=>{
+        e.stopPropagation();
+        quote.textContent=text;
+        quote.hidden=!text;
+        for(const item of picker.children)item.setAttribute('aria-pressed',String(item===button));
+      });
+      picker.appendChild(button);
+    });
+    picker.addEventListener('click',e=>e.stopPropagation());
+    stage.appendChild(picker);
   }
+  function showBioPage(index){
+    profileTabs.forEach((tab,i)=>{
+      const page = document.getElementById(tab.getAttribute('aria-controls'));
+      tab.setAttribute('aria-selected',String(i===index));
+      tab.tabIndex = i===index ? 0 : -1;
+      page.hidden = i!==index;
+      if(!page.hidden)page.scrollTop=0;
+    });
+  }
+  profileTabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>showBioPage(i));
+    tab.addEventListener('keydown',e=>{
+      const n=profileTabs.length;
+      const next={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n}[e.key];
+      if(next===undefined)return;
+      e.preventDefault();
+      showBioPage(next);
+      profileTabs[next].focus({preventScroll:true});
+    });
+  });
+  function chooseProfile(mascot){
+    bio.hidden=mascot; friend.hidden=!mascot;
+    switchProfile.setAttribute('aria-pressed',String(mascot));
+    switchProfile.textContent=mascot?'임푸름 프로필':'람주르 정보';
+    panel.querySelector('.lk-head span').textContent=mascot?'LIFEFORM · SZR-422':'CREATOR PROFILE';
+    panel.setAttribute('aria-label',mascot?'람주르 정보':'임푸름 프로필');
+    friend.querySelectorAll('.lk-stats em').forEach(em=>em.textContent=em.dataset.v);
+    friend.querySelectorAll('.lk-stats b').forEach(b=>b.style.width=mascot?b.dataset.v+'%':'0');
+  }
+  switchProfile.addEventListener('click',e=>{e.stopPropagation();chooseProfile(friend.hidden);});
+  panel.querySelectorAll('[data-film]').forEach(btn=>btn.onclick=()=>showFromProfile(+btn.dataset.film,btn));
   function openPanel(){
     stage.classList.add('open');
-    panel.animate([{transform:'scaleX(.02)', opacity:0},{transform:'scaleX(1.02)', opacity:1, offset:.7},{transform:'scaleX(1)', opacity:1}],
+    panel.animate([{clipPath:'inset(0 100% 0 0)', opacity:0},{clipPath:'inset(0 0 0 0)',opacity:1}],
                   {duration:520, easing:'cubic-bezier(.2,1,.3,1)'});
-    let d = 380;
-    panel.querySelectorAll('dd').forEach((dd, i) => { dd.textContent = ''; typeInto(dd, dd.dataset.t, d); d += 110 + dd.dataset.t.length * 9; });
-    panel.querySelectorAll('.lk-stats b').forEach((b, i) => lk.timers.push(setTimeout(() => { b.style.width = b.dataset.v + '%'; }, 700 + i * 140)));
-    panel.querySelectorAll('.lk-stats em').forEach((em, i) => lk.timers.push(setTimeout(() => {
-      const v = +em.dataset.v, t0 = performance.now();
-      (function tick(now){ const k = Math.min(1, (now - t0) / 1100); em.textContent = Math.round(v * (1 - Math.pow(1 - k, 3))); if (k < 1 && lk.on) requestAnimationFrame(tick); })(t0);
-    }, 700 + i * 140)));
+    chooseProfile(false);
+    showBioPage(0);
+    hits.inert=true;
     lk.timers.push(setTimeout(() => panel.querySelector('.lk-close').focus({preventScroll:true}), 600));
   }
   function unlock(){
-    if (!lk.on || lk.leaving) return;
+    if (!lk.on || lk.leaving || profileOpener) return;
     lk.timers.forEach(x => { clearTimeout(x); clearInterval(x); }); lk.timers = [];
     const wasLocked = lk.locked;
     lk.on = false; lk.locked = false; lk.searching = false; lk.leaving = true;
@@ -1763,7 +1978,7 @@
     // 1) the HUD lets go: panel folds away, line retracts, the reticle opens up and fades
     lockui.querySelector('.lk-status').textContent = 'TARGET RELEASED';
     if (stage.classList.contains('open')){
-      panel.animate([{transform:'scaleX(1)', opacity:1},{transform:'scaleX(.02)', opacity:0}], {duration:380, easing:'cubic-bezier(.6,0,.8,.4)', fill:'forwards'})
+      panel.animate([{clipPath:'inset(0 0 0 0)', opacity:1},{clipPath:'inset(0 100% 0 0)', opacity:0}], {duration:380, easing:'cubic-bezier(.6,0,.8,.4)', fill:'forwards'})
         .onfinish = a => { stage.classList.remove('open'); panel.getAnimations().forEach(x => x.cancel()); panel.querySelectorAll('.lk-stats b').forEach(b => b.style.width = '0'); };
     }
     const rl = ret.querySelector('.rl'); rl.dataset.b = 'RELEASED';
@@ -1787,7 +2002,7 @@
                      {duration:620, delay:i * 32, easing:'cubic-bezier(.2,.9,.3,1)', fill:'backwards'});
       });
     }, 1350);
-    setTimeout(() => { lk.leaving = false; hits.classList.add('live'); }, 1350 + allPieces.length * 32 + 500);
+    setTimeout(() => { lk.leaving = false; hits.inert=false; hits.classList.add('live'); }, 1350 + allPieces.length * 32 + 500);
   }
   panel.querySelector('.lk-close').addEventListener('click', e => { e.stopPropagation(); unlock(); });
   panel.addEventListener('click', e => e.stopPropagation());
@@ -1818,21 +2033,27 @@
     const chase = lk.on && !lk.searching;   // during the search the camera stays put
     if (chase) lk.t += dt;
     // zoom in so the character fills a good part of the frame
-    const zT = chase ? Math.max(1.35, Math.min(3.2, h * .15 / Math.max(1, c.r))) : 1;
+    const zT = chase ? Math.max(1.35, Math.min(3.2, h * .134 / Math.max(1, c.r))) : 1;
     cs.z += (zT - cs.z) * Math.min(1, dt * (chase ? 1.1 : 1.4));
     // roll with the character so it stays upright; the universe turns instead
     const thT = chase ? F.rot - lk.rot0 : 0;
-    const ramp = Math.min(1, lk.t / 2.4), grip = chase ? 2.4 + ramp * ramp * (3 - 2 * ramp) * 3.6 : 1.4;   // eases from a loose follow to a firm hold
+    const ramp = Math.min(1, lk.t / 1.85), grip = chase ? 2.4 + ramp * ramp * (3 - 2 * ramp) * 3.6 : 1.4;   // eases from a loose follow to a firm hold
     cs.th += (thT - cs.th) * Math.min(1, dt * grip);
     // pin the character's position (chase), and slide it to the left third of the screen
     const f = Math.min(1, dt * grip);
     if (chase){
       cs.cx += (c.x - cs.cx) * f; cs.cy += (c.y - cs.cy) * f;
-      const g = Math.min(1, dt * 1.2); cs.ax += (w * .26 - cs.ax) * g; cs.ay += (h * .5 - cs.ay) * g;
+      const g = Math.min(1, dt * 1.55), anchorX = .212;
+      cs.ax += (w * anchorX - cs.ax) * g; cs.ay += (h * .435 - cs.ay) * g;
     } else { cs.cx += (cs.ax - cs.cx) * f; cs.cy += (cs.ay - cs.cy) * f; }
     // where the character is on screen right now
     const rad = -cs.th * Math.PI / 180, dx = (c.x - cs.cx) * cs.z, dy = (c.y - cs.cy) * cs.z;
-    const sx = cs.ax + dx * Math.cos(rad) - dy * Math.sin(rad), sy = cs.ay + dx * Math.sin(rad) + dy * Math.cos(rad);
+    // Once the lock settles, keep the mascot in its column even during a window resize.
+    const followX = cs.ax + dx * Math.cos(rad) - dy * Math.sin(rad);
+    const followY = cs.ay + dx * Math.sin(rad) + dy * Math.cos(rad);
+    const settle = chase ? Math.min(1, Math.max(0,(lk.t - 1.2) / .85)) : 0;
+    const sx = followX + (w * (.205 + .006 * Math.sin(lk.t * 1.1)) - followX) * settle;
+    const sy = followY + (h * (.422 + .009 * Math.cos(lk.t * 1.55)) - followY) * settle;
     if (lk.hosted && F.wait <= 0) placeHosted(sx, sy, cs.z);
     lk.sx = sx; lk.sy = sy;
     const size = c.r * 2 * cs.z * 1.1;
@@ -1862,15 +2083,15 @@
         lockui.querySelector('.lk-status').textContent = D.track;
       }
     } else {
-      const rf = Math.min(1, dt * (lk.locked ? 20 : 3.2 + lk.t * lk.t * 4));
+      const rf = lk.locked ? 1 : Math.min(1, dt * (3.2 + lk.t * lk.t * 4));
       const jit = lk.locked ? 0 : Math.max(0, 1.4 - lk.t) * 9;
       lk.rx += (sx + rnd(-jit, jit) - lk.rx) * rf; lk.ry += (sy + rnd(-jit, jit) - lk.ry) * rf; lk.rs += (size - lk.rs) * rf;
     }
     lk.ro = (lk.ro || 0) + ((lk.on ? 1 : 0) - (lk.ro || 0)) * Math.min(1, dt * 8);   // reticle opacity is driven here, not by CSS
     ret.style.cssText = `left:${lk.rx}px;top:${lk.ry}px;width:${lk.rs}px;height:${lk.rs}px;opacity:${lk.ro.toFixed(3)}`;
-    if (chase && !lk.locked && lk.t > 2.4) onLocked();
+    if (chase && !lk.locked && lk.t > 1.85) onLocked();
     // leader line from the reticle to the panel
-    const pl = panel.offsetLeft, pt = panel.offsetTop - panel.offsetHeight / 2 + 30;
+    const pl = panel.offsetLeft, pt = panel.offsetTop - panel.offsetHeight / 2 + h / 24;
     const ax = lk.rx + lk.rs * .5, ay = lk.ry - lk.rs * .5, bx = ax + (pl - ax) * .45;
     line.querySelector('polyline').setAttribute('points', `${ax},${ay} ${bx},${pt} ${pl},${pt}`);
     const cc = line.querySelector('circle'); cc.setAttribute('cx', ax); cc.setAttribute('cy', ay);
@@ -1882,52 +2103,192 @@
   }
 
   /* ---------- MAIN: little portals pop open, each showing a work beyond it ---------- */
-  // ✏️ Put your works here. img: an image path next to this html file (e.g. 'works/01.jpg'); leave null for a placeholder.
-  const WORKS = [
-    {title:'Project Title 01', year:'2026', tag:'ILLUSTRATION', desc:'', img:null},
-    {title:'Project Title 02', year:'2026', tag:'ANIMATION',    desc:'', img:null},
-    {title:'Project Title 03', year:'2025', tag:'CHARACTER',    desc:'', img:null},
-    {title:'Project Title 04', year:'2025', tag:'WEB',          desc:'', img:null},
-    {title:'Project Title 05', year:'2025', tag:'BRANDING',     desc:'', img:null}
-  ];
-  // where the portals open (fractions of the screen) and how big they are (fraction of screen height)
-  const SPOTS = [[.2,.32,.44],[.5,.26,.38],[.8,.34,.46],[.34,.66,.4],[.66,.64,.43]];   // kept inside the cockpit window
-  function placeholderArt(i){
-    const c = document.createElement('canvas'); c.width = 960; c.height = 640; const g = c.getContext('2d');
-    const hues = [[150,90],[95,175],[170,280],[75,140],[200,120],[120,60]][i % 6];
-    const bg = g.createLinearGradient(0, 0, 960, 640);
-    bg.addColorStop(0, `hsl(${hues[0]},70%,22%)`); bg.addColorStop(1, `hsl(${hues[1]},75%,12%)`);
-    g.fillStyle = bg; g.fillRect(0, 0, 960, 640);
-    let seed = i * 97 + 13; const rr = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    for (let k = 0; k < 14; k++){
-      g.globalAlpha = .12 + rr() * .25; g.fillStyle = `hsl(${hues[k % 2]},85%,${50 + rr() * 25}%)`;
-      g.beginPath(); g.arc(rr() * 960, rr() * 640, 40 + rr() * 220, 0, 6.283); g.fill();
-    }
-    g.globalAlpha = 1; g.strokeStyle = 'rgba(234,255,79,.25)'; g.lineWidth = 2;
-    for (let x = 0; x < 960; x += 48){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 640); g.stroke(); }
-    g.fillStyle = 'rgba(242,255,216,.92)'; g.font = '900 220px "Jua", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(String(i + 1).padStart(2, '0'), 480, 300);
-    g.font = '600 30px ui-monospace, Menlo, monospace'; g.fillStyle = 'rgba(234,255,79,.85)';
-    g.fillText('YOUR ARTWORK HERE', 480, 460);
-    return c.toDataURL('image/jpeg', .85);
-  }
+  // Normalized stage coordinates and diameter. The same anchors drive the dive and return.
+  const SPOTS = {
+    home:  [.187,.447,.484],
+    pitam: [.405,.239,.316],
+    soso:  [.593,.526,.398],
+    intro: [.820,.352,.365]
+  };
+  const galleryOrbit = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  galleryOrbit.setAttribute('viewBox','0 0 1280 720');
+  galleryOrbit.setAttribute('aria-hidden','true');
+  galleryOrbit.classList.add('wk-orbit');
+  galleryOrbit.innerHTML = `<defs>
+      <linearGradient id="trailTint" x1="0" y1="0" x2="1" y2=".25">
+        <stop stop-color="#bfa5ff" stop-opacity="0"/><stop offset=".32" stop-color="#aca0ff" stop-opacity=".58"/>
+        <stop offset=".61" stop-color="#c1bbff" stop-opacity=".19"/><stop offset=".85" stop-color="#e4f5ff" stop-opacity=".47"/>
+        <stop offset="1" stop-color="#9187ee" stop-opacity="0"/>
+      </linearGradient>
+      <path id="trailStar" d="M0 -14 Q1 -1 12 0 Q1 1 0 14 Q-1 1 -12 0 Q-1 -1 0 -14"/>
+    </defs>
+    <g fill="none" stroke="url(#trailTint)" stroke-width="1.3">
+      <ellipse cx="641" cy="331" rx="599" ry="171" transform="rotate(-13 641 331)"/>
+      <ellipse cx="641" cy="331" rx="615" ry="184" transform="rotate(-13 641 331)" stroke-dasharray="2 8"/>
+      <path d="M-45 272 Q333 729 865 476 T1290 101" stroke-width=".85"/>
+    </g>
+    <use href="#trailStar" class="glint lime" transform="translate(402 479) scale(1.12)"/>
+    <use href="#trailStar" class="glint" transform="translate(422 494) scale(.51)"/>
+    <use href="#trailStar" class="glint" transform="translate(762 131) scale(.85)"/>
+    <use href="#trailStar" class="glint lime" transform="translate(917 431) scale(.72)"/>
+    <use href="#trailStar" class="glint" transform="translate(1181 356) scale(.55)"/>`;
   const gal = {on:false, t0:0, items:[], timers:[], par:false, mx:.5, my:.5};
   const works = document.createElement('div'); works.className = 'works';
   const wkTitle = document.createElement('div'); wkTitle.className = 'wk-title'; wkTitle.innerHTML = '<em>●</em> PORTAL GALLERY';
   const wkBack = document.createElement('button'); wkBack.className = 'wk-back'; wkBack.type = 'button'; wkBack.textContent = '✕ BACK';
+  // Scene number, focal point and optional zoom. These never change a film's cover.
+  const thumbLooks = [
+    {id:'original',label:'기존 포털',icon:'M12 8a4 4 0 1 1-4 4 6 6 0 1 1 6 6 8 8 0 1 1 8-8'},
+    {id:'close',label:'클로즈업',icon:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M6 18q6-8 12 0',
+      shots:{home:[162,'59% 50%'],pitam:[40,'50% 25%'],soso:[3,'67% 10.99%','120% auto'],intro:[68,'46% 50%']}},
+    {id:'wide',label:'와이드',icon:'M2 9V5h5 M17 5h5v4 M22 15v4h-5 M7 19H2v-4 M7 9h10v6H7z',
+      shots:{home:[89],pitam:[38,'50% 37%'],soso:[3,'50% 28.35%'],intro:[4]}},
+    {id:'photo',label:'포토카드',icon:'M3 5l15-3 3 17-15 3z M5.3 17l14.8-3 M7 13l2.7-4 3.5 2.5 2-3 3.5 3',
+      shots:{home:[159,'42% 50%'],pitam:[39,'50% 27%'],soso:[2,'50% 8.9%'],intro:[59]}}
+  ];
+  let thumbLook = thumbLooks[0];
+  // Pick a still for each gate independently. A is always the portfolio image.
+  const gateShots={
+    home:[
+      ['기존',62],['노을 속 아이',142.5,'44% 50%'],['아이의 얼굴',162,'58% 50%'],
+      ['문 앞에서',89,'43% 50%'],['강아지',159,'38% 50%'],['포옹',317.5,'53% 0%','auto 148%']
+    ],
+    pitam:[
+      ['기존',39,'50% 34%'],['올려다본 하늘',40.4,'100% 21%','126% auto'],['가족사진',37,'50% 23%'],
+      ['작업 현장',16.5,'0% 52%','160% auto'],['땀 한 방울',31.3,'50% 0%'],['안전 고리',7.4,'74% 28%','148% auto']
+    ],
+    soso:[
+      ['기존',3,'50% 1.39%'],['세아의 미소',5,'35% 94.69%','155% auto'],['창가 옆모습',3,'84% 11.17%','118% auto'],
+      ['교실의 두 사람',3,'3% 27.8%','118% auto'],['엄마와 세아',5,'50% 49.94%'],['탁자 위 사진',5,'50% 1.65%','112% auto']
+    ],
+    intro:[
+      ['기존',64],['정장 차림',68,'46% 0%','auto 118%'],['조명 아래',7,'50% 50%','336% auto'],
+      ['인터뷰',28],['열쇠와 시계',59,'59% 64%','auto 115%'],['빈 의자',114,'50% 50%','256% auto']
+    ]
+  };
+  const shotLetters='ABCDEF';
+  const savedShots=compareShots && /^#[A-F]{4}$/.test(location.hash) ? location.hash.slice(1) : '';
+  const chosenShots=WORKS.map((film,i)=>savedShots ? shotLetters.indexOf(savedShots[i]) : 1);
+  function fillShot(node,i,n){
+    const film=WORKS[i], [,frame,position='50% 50%',size='cover']=gateShots[film.id][n];
+    node.style.backgroundImage=`url("${RamCinema.frame(film,frame)}")`;
+    node.style.backgroundPosition=position;
+    node.style.backgroundSize=size;
+  }
+  function paintThumb({el,art,i}){
+    if(compareShots){fillShot(art,i,chosenShots[i]);return;}
+    const film = WORKS[i], [frame,position='',size=''] = thumbLook.shots?.[film.id] || [];
+    art.style.backgroundImage = `url("${RamCinema.frame(film,frame)}")`;
+    art.style.backgroundPosition = position;
+    art.style.backgroundSize = size;
+    el.style.setProperty('--tilt', ['-7deg','6deg','-4deg','8deg'][i]);
+    art.parentElement.dataset.print = `NO. 0${i+1}`;
+  }
+  if(compareShots){
+    document.title='임푸름 · 포털 이미지 후보';
+    const bar=document.createElement('section');
+    bar.className='shot-bar';
+    bar.setAttribute('aria-label','포털 이미지 선택');
+    bar.innerHTML=`<div class="shot-tools">
+      <div class="shot-works" role="group" aria-label="작품 선택"></div>
+      <div class="shot-shortcuts">
+        <button type="button" data-preset="1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m10 2 2.4 7.6L20 12l-7.6 2.4L10 22l-2.4-7.6L0 12l7.6-2.4zM20 0l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>추천 조합</button>
+        <button type="button" data-preset="0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 2 8"/></svg>전체 원본</button>
+      </div>
+    </div><div class="shot-grid" role="group"></div>`;
+    const tabs=bar.querySelector('.shot-works'), grid=bar.querySelector('.shot-grid');
+    let activeFilm=0;
+    function updateChoice(){
+      [...tabs.children].forEach((tab,i)=>{
+        tab.setAttribute('aria-pressed',String(i===activeFilm));
+        tab.querySelector('b').textContent=shotLetters[chosenShots[i]];
+      });
+      [...grid.children].forEach((btn,n)=>btn.setAttribute('aria-pressed',String(n===chosenShots[activeFilm])));
+    }
+    function applyShots(){
+      updateChoice();
+      gal.items.forEach(paintThumb);
+      const hash='#'+chosenShots.map(n=>shotLetters[n]).join('');
+      if(location.hash!==hash)history.replaceState(null,'',hash);
+    }
+    function chooseFilm(i){
+      activeFilm=i;
+      const film=WORKS[i];
+      grid.setAttribute('aria-label',film.name+' 이미지 후보');
+      grid.replaceChildren();
+      gateShots[film.id].forEach(([label],n)=>{
+        const btn=document.createElement('button');
+        btn.type='button';btn.className='shot-choice';
+        btn.innerHTML=`<i aria-hidden="true"><em></em></i><span><b>${shotLetters[n]}</b> ${esc(label)}</span>`;
+        fillShot(btn.querySelector('em'),i,n);
+        btn.addEventListener('click',()=>{chosenShots[i]=n;applyShots();});
+        grid.appendChild(btn);
+      });
+      updateChoice();
+    }
+    WORKS.forEach((film,i)=>{
+      const button=document.createElement('button');
+      button.type='button';button.innerHTML=`${esc(film.name)}<b></b>`;
+      button.addEventListener('click',()=>chooseFilm(i));
+      tabs.appendChild(button);
+    });
+    bar.querySelectorAll('[data-preset]').forEach(btn=>btn.addEventListener('click',()=>{
+      chosenShots.fill(Number(btn.dataset.preset));applyShots();
+    }));
+    chooseFilm(0);
+    document.body.appendChild(bar);
+    bar.addEventListener('pointerenter',()=>{
+      requestAnimationFrame(()=>gal.items.forEach(it=>it.art.style.translate=''));
+    });
+  }else if(options.has('thumbs')){
+    stage.classList.add('preview-thumbs');
+    document.title='임푸름 · 썸네일 비교';
+    wkTitle.innerHTML='<em>●</em> THUMBNAILS';
+    const picker=document.createElement('div');
+    picker.className='preview-picker thumb-picker';
+    picker.setAttribute('role','group');
+    picker.setAttribute('aria-label','썸네일 시안 비교');
+    picker.innerHTML=thumbLooks.map(look=>`<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${look.icon}"/></svg>${look.label}</button>`).join('');
+    function selectThumb(look){
+      thumbLook=look;
+      if(look.shots)works.dataset.thumb=look.id;
+      else delete works.dataset.thumb;
+      [...picker.children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(thumbLooks[i]===look)));
+      gal.items.forEach(paintThumb);
+    }
+    [...picker.children].forEach((btn,i)=>btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      selectThumb(thumbLooks[i]);
+    }));
+    selectThumb(thumbLooks.find(look=>look.id===options.get('thumbs')) || thumbLooks[1]);
+    stage.appendChild(picker);
+  }
   const wv = document.createElement('div'); wv.className = 'wv';
-  wv.innerHTML = `<div class="wv-frame"><i></i><i></i><i></i><i></i></div>
-    <div class="wv-top"><em>●</em> <span class="wv-status"></span></div>
-    <div class="wv-card" role="dialog">
-      <div class="wv-view"><div class="wv-img"></div><i></i><i></i><i></i><i></i><span class="wv-coord"></span></div>
-      <section class="wv-info"><div class="wv-body"></div><div class="wv-foot"></div><button class="wv-close" type="button">✕ 닫기</button></section>
-    </div>
-    <div class="wv-navbar"><button class="wv-nav wv-prev" type="button" aria-label="이전 작품">◂ PREV</button>
-      <span class="wv-idx"></span><button class="wv-nav wv-next" type="button" aria-label="다음 작품">NEXT ▸</button></div>`;
+  wv.setAttribute('aria-modal','true');
+  let profileOpener=null;
+  const cinema=RamCinema.create(wv,{
+    theme:options.get('preview'),
+    onChange(){
+      if(profileOpener)wv.querySelector('.film-back').lastChild.textContent='프로필';
+    },
+    onClose(){
+      if(!profileOpener){closeViewer();return;}
+      cinema.stop(); wv.classList.remove('open'); stage.inert=false;
+      profileOpener.focus({preventScroll:true}); profileOpener=null;
+    }
+  });
+  function showFromProfile(i,btn){
+    profileOpener=btn; stage.inert=true; wv.classList.add('open');
+    cinema.show(i);
+    cinema.focus();
+  }
+  addEventListener('keydown',e=>{
+    if(!wv.classList.contains('open'))return;
+    e.stopImmediatePropagation(); cinema.key(e);
+  },true);
   const wkFlash = document.createElement('div'); wkFlash.className = 'wk-flash';
-  stage.append(works, wkTitle, wkBack, wv, wkFlash);
-  const PH = WORKS.map((w, i) => w.img || null);
-  function artOf(i){ if (!PH[i]) PH[i] = placeholderArt(i); return PH[i]; }
+  stage.append(works, wkTitle, wkBack, wkFlash);
+  document.body.appendChild(wv);
 
   // a piece of a letter, placed at screen point (x, y) on its own depth plane
   function pieceAt(p, x, y, extra){
@@ -1982,26 +2343,28 @@
     if (gal.on || lk.on || lk.leaving || cm.on || cm.leaving || ending || phase !== 'menu') return;
     WORDS.forEach(w => w.hit.dispatchEvent(new Event('mouseleave')));
     gal.on = true; gal.t0 = performance.now();
-    stage.classList.add('gallery');
-    works.innerHTML = ''; gal.items = [];
+    stage.classList.add('gallery'); hits.inert=true;
+    works.replaceChildren(galleryOrbit); gal.items = [];
     const ringSrc = document.querySelector('.portal-open .ring');
     const w = stage.clientWidth, h = stage.clientHeight;
     WORKS.forEach((wk, i) => {
-      const s = SPOTS[i % SPOTS.length];
+      const s = SPOTS[wk.id];
       const el = document.createElement('div'); el.className = 'wp'; el.tabIndex = 0; el.setAttribute('role', 'button');
-      el.setAttribute('aria-label', wk.title);
+      el.setAttribute('aria-label', wk.name);
+      el.dataset.work = wk.id;
       el.style.cssText = `left:${s[0]*100}%;top:${s[1]*100}%;width:${s[2]*100}cqh`;
       const inner = document.createElement('div'); inner.className = 'wp-in';
       const ring = ringSrc.cloneNode(true); ring.style.animationDelay = (-Math.random() * 30) + 's';
       if (i % 2) ring.style.animationDirection = 'reverse';
       const hole = document.createElement('div'); hole.className = 'wp-hole';
-      hole.style.cssText = `left:${PCX*100}%;top:${PCY*100}%;width:58%;height:58%`;
-      const art = document.createElement('div'); art.className = 'wp-art'; art.style.backgroundImage = `url(${artOf(i)})`;
+      hole.style.cssText = `left:${PCX*100}%;top:${PCY*100}%`;
+      const art = document.createElement('div'); art.className = 'wp-art';
       hole.appendChild(art);
       const lab = document.createElement('div'); lab.className = 'wp-label';
-      lab.innerHTML = `<b>WORK ${String(i + 1).padStart(2, '0')}</b><span></span>`; lab.querySelector('span').textContent = wk.title;
+      lab.innerHTML = `<b>${wk.comic?wk.kind:wk.year} · ${wk.episode || wk.duration}</b><span></span>`; lab.querySelector('span').textContent = wk.name;
       inner.append(ring, hole); el.append(inner, lab); works.appendChild(el);
       const it = {el, inner, art, i, s, eaten: []};
+      paintThumb(it);
       gal.items.push(it);
       el.addEventListener('click', e => { e.stopPropagation(); if (el.classList.contains('live')) openViewer(i); });
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openViewer(i); } });
@@ -2014,6 +2377,7 @@
     });
     // 1) the space starts to rumble and the letters tremble
     const RUMBLE = 550;
+    gal.timers.push(setTimeout(()=>galleryOrbit.classList.add('visible'),RUMBLE));
     const sj = []; for (let k = 0; k <= 14; k++){ const a = 3 * k / 14; sj.push({translate:`${rnd(-a, a)}px ${rnd(-a, a)}px`}); } sj[14] = {translate:'0 0'};
     stage.animate(sj, {duration:RUMBLE});
     allPieces.forEach(p => p.pz.animate([{scale:'1'},{scale:'1.07'},{scale:'.95'},{scale:'1.05'},{scale:'1'}], {duration:RUMBLE}));
@@ -2023,9 +2387,10 @@
       gal.timers.push(setTimeout(() => suckPieces(it), 120));
       gal.timers.push(setTimeout(() => {
         it.el.classList.add('live');
-        const ax = rnd(4, 9) * (Math.random() < .5 ? -1 : 1), ay = rnd(5, 10) * (Math.random() < .5 ? -1 : 1);
-        it.float = it.inner.animate([{translate:'0 0', easing:'ease-in-out'},{translate:`${ax}px ${ay}px`, easing:'ease-in-out'},{translate:'0 0', easing:'ease-in-out'},
-                                     {translate:`${-ax}px ${-ay*.8}px`, easing:'ease-in-out'},{translate:'0 0'}], {duration:rnd(9000, 14000), iterations:Infinity});
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        const ax = rnd(1, 2.5) * (i%2 ? -1 : 1), ay = rnd(2.2, 3.7) * (i<2 ? 1 : -1);
+        it.float = it.inner.animate([{translate:'0 0', easing:'ease-in-out'},{translate:`${ax}% ${ay}%`, easing:'ease-in-out'},{translate:'0 0', easing:'ease-in-out'},
+                                     {translate:`${-ax}% ${-ay*.8}%`, easing:'ease-in-out'},{translate:'0 0'}], {duration:rnd(9000, 14000), iterations:Infinity});
       }, 700));
     }, RUMBLE + i * 280)));
   }
@@ -2033,6 +2398,7 @@
     if (!gal.on) return;
     closeViewer(true);
     gal.timers.forEach(clearTimeout); gal.timers = [];
+    galleryOrbit.classList.remove('visible');
     const w = stage.clientWidth, h = stage.clientHeight;
     const items = gal.items.slice().reverse();
     items.forEach(it => it.el.classList.remove('live'));
@@ -2070,60 +2436,24 @@
     });
     setTimeout(() => {
       gal.on = false; works.innerHTML = ''; gal.items = [];
-      stage.classList.remove('gallery');
+      stage.classList.remove('gallery'); hits.inert=false;
       allPieces.forEach(p => { if (!p.sucked && p.water.length) p.water.forEach(a => a.play()); });
     }, opened.length * 160 + 1500);
   }
   // looking "through" each portal: the work shifts a little against the mouse
   stage.addEventListener('pointermove', e => {
-    if (!gal.on) return;
+    if (!gal.on || dive) return;
     const r = stage.getBoundingClientRect(); gal.mx = (e.clientX - r.left) / r.width; gal.my = (e.clientY - r.top) / r.height;
     if (gal.par) return; gal.par = true;
     requestAnimationFrame(() => { gal.par = false;
       gal.items.forEach(it => { const dx = (gal.mx - it.s[0]) * -18, dy = (gal.my - it.s[1]) * -18;
         it.art.style.translate = `${Math.max(-12, Math.min(12, dx))}% ${Math.max(-12, Math.min(12, dy))}%`; }); });
   });
-  // viewer
-  let wvIdx = -1;
-  let wvTyping = [];
-  function fillViewer(i){
-    wvTyping.forEach(x => { clearTimeout(x); clearInterval(x); }); wvTyping = [];
-    const wk = WORKS[i], n = String(i + 1).padStart(2, '0'), s = SPOTS[i % SPOTS.length];
-    wv.querySelector('.wv-img').style.backgroundImage = `url(${artOf(i)})`;
-    wv.querySelector('.wv-status').textContent = `WORLD ${n} · LINK ESTABLISHED`;
-    wv.querySelector('.wv-coord').textContent = `PORTAL ${n} · X ${s[0].toFixed(2)} · Y ${s[1].toFixed(2)} · SIGNAL ▮▮▮▮▯`;
-    wv.querySelector('.wv-idx').textContent = `${n} / ${String(WORKS.length).padStart(2, '0')}`;
-    const body = wv.querySelector('.wv-body'); body.innerHTML = '';
-    const head = document.createElement('div'); head.className = 'wv-head';
-    head.innerHTML = `<span>◉ 포털 연결됨</span><span>작품 ${n}</span>`;
-    const h2 = document.createElement('h2'); h2.textContent = wk.title;
-    const dl = document.createElement('dl');
-    const rows = [['분류', wk.tag], ['제작 연도', wk.year], ['좌표', `포털 ${n}번 게이트`]];
-    const dds = rows.map(r => { const dt = document.createElement('dt'); dt.textContent = r[0]; const dd = document.createElement('dd'); dd.dataset.t = r[1]; dl.append(dt, dd); return dd; });
-    const sec = document.createElement('div'); sec.className = 'sec'; sec.textContent = '› 작품 설명';
-    const pd = document.createElement('p'); pd.dataset.t = wk.desc || '여기에 작품 설명을 입력하세요.'; if (!wk.desc) pd.classList.add('ph');
-    body.append(head, h2, dl, sec, pd);
-    // type the values in, like the lifeform panel
-    let d = 350;
-    [...dds, pd].forEach(el => {
-      const text = el.dataset.t, at = d;
-      wvTyping.push(setTimeout(() => { let k = 0; el.classList.add('typing');
-        const iv = setInterval(() => { el.textContent = text.slice(0, ++k); if (k >= text.length){ clearInterval(iv); el.classList.remove('typing'); } }, 24);
-        wvTyping.push(iv); }, at));
-      d += 120 + text.length * 10;
-    });
-    wv.classList.remove('scan'); void wv.offsetWidth; wv.classList.add('scan');
-  }
-  // clicking a portal pulls you through it into that work's world
-  let dive = null;
+  // Travel from the selected gate to the film cover.
+  let wvIdx=-1, dive=null;
   function openViewer(i){
-    if (!gal.on || (dive && dive.busy)) return;
-    if (wvIdx >= 0){   // already inside a world: just travel to the next one
-      wvIdx = i; fillViewer(i); wv.style.setProperty('--bg', `url(${artOf(i)})`);
-      wv.querySelector('.wv-card').animate([{opacity:.2, translate:'0 2%', filter:'blur(6px)'},{opacity:1, translate:'0 0', filter:'blur(0)'}], {duration:420, easing:'ease-out'});
-      return;
-    }
-    wvIdx = i; fillViewer(i); wv.style.setProperty('--bg', `url(${artOf(i)})`);
+    if(!gal.on || dive || wvIdx>=0 || stage.classList.contains('inworld') || !gal.items[i]?.el.classList.contains('live'))return;
+    wvIdx=i; cinema.show(i);
     const w = stage.clientWidth, h = stage.clientHeight, it = gal.items[i];
     const sx = it.s[0] * w, sy = it.s[1] * h, size = it.s[2] * h;
     const S = Math.hypot(w, h) * 1.25 / (size * .58);      // big enough for the hole to swallow the screen
@@ -2157,15 +2487,18 @@
       clearInterval(dive.pull); warp = 0; warpAt = null;
       wkFlash.style.setProperty('--fx', '50%'); wkFlash.style.setProperty('--fy', '50%');
       wkFlash.animate([{opacity:0},{opacity:1, offset:.3},{opacity:0}], {duration:700, easing:'ease-out'});
-      wv.classList.add('open');
+      wv.classList.add('open'); stage.inert=true;
       wv.animate([{opacity:0, transform:'scale(1.25)', filter:'blur(14px)'},{opacity:1, transform:'scale(1)', filter:'blur(0)'}], {duration:800, easing:'cubic-bezier(.2,.8,.3,1)'});
-      wv.querySelector('.wv-card').animate([{opacity:0, translate:'0 4%'},{opacity:0, offset:.35},{opacity:1, translate:'0 0'}], {duration:900, easing:'cubic-bezier(.2,.8,.3,1)'});
-      setTimeout(() => { d0.busy = false; if (dive !== d0) return; if (d0.leave){ closeViewer(); return; } wv.querySelector('.wv-close').focus({preventScroll:true}); }, 600);
+      setTimeout(() => { d0.busy=false; if(dive!==d0)return; if(d0.leave){closeViewer();return;}
+        if(!wv.contains(document.activeElement))cinema.focus();
+      },600);
     }, 1150);
   }
   // leaving: the same journey played backwards
   function closeViewer(instant){
     if (wvIdx < 0) return;
+    if(dive?.busy && dive.arrived && !instant){dive.leave=true;return;}
+    cinema.stop(); stage.inert=false;
     const cleanup = dd => { dd.anims.forEach(a => a.cancel()); const it = gal.items[dd.i]; if (it) it.el.style.zIndex = '';
                             wv.classList.remove('open'); wv.getAnimations().forEach(x => x.cancel()); stage.classList.remove('inworld'); };
     if (dive && dive.busy && !dive.arrived){   // still being pulled in: turn around right now
@@ -2194,17 +2527,10 @@
                          stage.classList.remove('inworld'); }, 1050);
     }, 250);
   }
-  wv.querySelector('.wv-close').addEventListener('click', e => { e.stopPropagation(); closeViewer(); });
-  wv.querySelector('.wv-prev').addEventListener('click', e => { e.stopPropagation(); openViewer((wvIdx + WORKS.length - 1) % WORKS.length); });
-  wv.querySelector('.wv-next').addEventListener('click', e => { e.stopPropagation(); openViewer((wvIdx + 1) % WORKS.length); });
-  wv.querySelector('.wv-card').addEventListener('click', e => e.stopPropagation());
-  wv.addEventListener('click', e => { e.stopPropagation(); closeViewer(); });
   wkBack.addEventListener('click', e => { e.stopPropagation(); closeGallery(); });
   addEventListener('keydown', e => {
     if (!gal.on) return;
     if (e.key === 'Escape'){ if (wvIdx >= 0) closeViewer(); else if (performance.now() - (gal.lastAbort || 0) > 600) closeGallery(); }
-    if (wvIdx >= 0 && e.key === 'ArrowRight') openViewer((wvIdx + 1) % WORKS.length);
-    if (wvIdx >= 0 && e.key === 'ArrowLeft') openViewer((wvIdx + WORKS.length - 1) % WORKS.length);
   });
 
   /* ---------- CONTACT: tune in, channel by channel ---------- */
@@ -2827,7 +3153,7 @@
   }
   function buildCard(){
     const wrap = document.createElement('div'); wrap.className = 'bc-wrap';
-    const name = (D.op.find(r => r[0] === '이름') || ['', ''])[1];
+    const name = D.name;
     let front, back;
     if (CARD.img) front = `<div class="bc-face front"><img alt="${esc(name)} 명함" src="${esc(CARD.img)}"></div>`;
     else {
@@ -3057,9 +3383,29 @@
     if (phase === 'ready') launch();
     else if (phase === 'empty'){ phase = 'restart'; stage.classList.add('fadeout'); setTimeout(() => location.reload(), 650); }
   });
+  // Deep links for comparing profile and gallery without replaying the opening.
+  function enterSection(section){
+    phase='menu'; fwd=0; stage.classList.add('rapid');
+    allPieces.forEach(p=>{p.el.style.opacity=1;applyPose(p);startWater(p,true);});
+    hits.classList.add('live'); startVariantLife(); holder.appendChild(fly);
+    flying=true;newPass();F.p=.24;F.wait=0;F.last=0;requestAnimationFrame(flyStep);
+    later(blink,1200);later(twitch,1800);
+    if(section==='profile'){startLock();return;}
+    openGallery();
+    const filmIndex=WORKS.findIndex(f=>f.id===options.get('film'));
+    if(filmIndex>=0){
+      wvIdx=filmIndex;
+      stage.classList.add('inworld');stage.inert=true;wv.classList.add('open');
+      cinema.show(filmIndex);
+      if(options.has('notes'))wv.querySelector('[data-act="notes"]').click();
+      else cinema.focus();
+    }
+  }
   // wait for the menu font so letter positions are measured correctly
   const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.race([fontsReady, new Promise(r => setTimeout(r, 1500))]).then(() => { buildMenu(); layoutMenu(); opening(); });
+  Promise.race([fontsReady, new Promise(r => setTimeout(r, 1500))]).then(() => { buildMenu(); layoutMenu();
+    const section=options.get('start');
+    if(['profile','gallery'].includes(section))enterSection(section);else opening(); });
 })();
 </script>
 </body>
